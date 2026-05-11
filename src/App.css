@@ -1,0 +1,466 @@
+.fake-radio-root {
+  --housing: linear-gradient(
+    160deg,
+    #141016 0%,
+    #1c171f 42%,
+    #0d0c10 100%
+  );
+  --accent: #ff9f43;
+  --accent-dim: #b87329;
+  --lcd-bg: #0f120d;
+  --lcd-edge: inset 0 0 0 1px rgba(255, 180, 60, 0.15);
+  --shadow-deep: rgba(0, 0, 0, 0.72);
+  --font-display: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+
+  margin: 0;
+  padding: clamp(14px, 4vw, 28px);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  font-family: var(--font-display);
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  opacity: 0.07;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  background-image:
+    repeating-radial-gradient(circle at 20% 20%, #fff 0, #fff 1px, transparent 2px),
+    repeating-linear-gradient(0deg, #222 0, #222 2px, #111 3px);
+  animation: shimmer 28s linear infinite;
+  z-index: 0;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translate3d(-18px, 10px, 0);
+  }
+}
+
+.fake-radio-root.is-locked-on .noise-overlay {
+  opacity: 0.05;
+}
+
+.radio-shell {
+  position: relative;
+  z-index: 1;
+  width: min(96vw, 440px);
+  border-radius: 22px;
+  padding: clamp(14px, 3vw, 18px)
+    clamp(14px, 4vw, 26px)
+    clamp(14px, 4vw, 22px);
+  background: var(--housing);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.7),
+    0 10px 20px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  outline: none;
+}
+
+.fake-radio-root.is-locked-on .radio-shell {
+  box-shadow:
+    0 26px 80px rgba(255, 150, 50, 0.18),
+    0 22px 64px rgba(0, 0, 0, 0.7),
+    0 12px 24px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 200, 120, 0.12),
+    inset 0 8px 32px rgba(255, 120, 40, 0.08);
+}
+
+.radio-marque {
+  margin: 0 auto 16px;
+  text-align: center;
+}
+
+.radio-game-title {
+  margin: 0;
+  padding: 0 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 5.5vw, 1.95rem);
+  line-height: 1.12;
+  letter-spacing: 0.12em;
+  color: rgba(255, 220, 175, 0.95);
+  text-shadow:
+    0 0 18px rgba(255, 170, 70, 0.28),
+    0 2px 0 rgba(30, 14, 4, 0.35);
+}
+
+.fake-radio-root.is-locked-on .radio-game-title {
+  color: rgba(255, 232, 205, 1);
+  text-shadow:
+    0 0 22px rgba(255, 180, 90, 0.45),
+    0 0 40px rgba(255, 140, 40, 0.22);
+}
+
+.radio-face {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.frequency-display {
+  align-self: center;
+  padding: clamp(16px, 6vw, 22px)
+    clamp(18px, 7vw, 28px)
+    clamp(14px, 5vw, 18px);
+  margin: 0 auto;
+  min-width: min(88vw, 320px);
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% -20%, rgba(255, 200, 100, 0.12), transparent 62%),
+    var(--lcd-bg);
+  box-shadow:
+    inset 0 -4px 20px rgba(0, 0, 0, 0.7),
+    var(--lcd-edge);
+  transition:
+    transform 0.28s cubic-bezier(0.25, 0.82, 0.17, 1),
+    filter 0.28s ease;
+}
+
+.frequency-display--pulse.frequency-display,
+.frequency-display--tuning.frequency-display {
+  transform: scale(1.02);
+}
+
+.frequency-display__value {
+  display: block;
+  text-align: center;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  font-size: clamp(2.05rem, 9vw, 3rem);
+  color: var(--accent);
+  text-shadow:
+    0 0 12px rgba(255, 160, 50, 0.45),
+    0 2px 0 rgba(60, 30, 0, 0.35);
+}
+
+.fake-radio-root.is-locked-on .frequency-display__value {
+  color: #ffd48a;
+  text-shadow:
+    0 0 18px rgba(255, 200, 100, 0.55),
+    0 0 40px rgba(255, 150, 50, 0.22);
+}
+
+.frequency-display--pulse .frequency-display__value {
+  animation: lcd-flicker 180ms ease;
+}
+
+@keyframes lcd-flicker {
+  0% {
+    filter: brightness(1.06);
+    transform: skewX(-0.35deg);
+  }
+  100% {
+    filter: brightness(1);
+    transform: skewX(0deg);
+  }
+}
+
+.status-line {
+  margin: 0;
+  min-height: 1.5em;
+  text-align: center;
+  font-size: clamp(0.95rem, 3.9vw, 1.06rem);
+  color: rgba(230, 220, 210, 0.78);
+}
+
+.signal-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 2px auto 8px;
+}
+
+.signal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.signal-dot--dead {
+  background: radial-gradient(circle at 30% 30%, #4a3535, #1c1010);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.6),
+    inset 0 0 10px rgba(120, 0, 0, 0.4);
+}
+
+.signal-dot--live {
+  background: radial-gradient(circle at 38% 32%, #6cff9b, #0d6b2b);
+  box-shadow:
+    0 0 12px rgba(60, 255, 140, 0.55),
+    inset 0 1px 0 rgba(220, 255, 235, 0.45);
+}
+
+.signal-label {
+  font-size: clamp(11px, 3.2vw, 12px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hint-inline {
+  margin: 0 auto;
+  padding: 0 8px 4px;
+  text-align: center;
+  font-size: clamp(0.78rem, 3vw, 0.9rem);
+}
+
+.hint-inline--subtle {
+  color: rgba(200, 190, 180, 0.55);
+}
+
+.tap-hint {
+  align-self: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 180, 110, 0.45);
+}
+
+.controls-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(8px, 3vw, 14px);
+  margin-top: 6px;
+}
+
+.tune-btn {
+  aspect-ratio: 1;
+  justify-self: center;
+  cursor: pointer;
+  border: none;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.1), transparent 62%),
+    linear-gradient(#2b262e, #17141a);
+  color: rgba(248, 240, 230, 0.96);
+  font-size: clamp(1.6rem, 8vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1;
+  padding: clamp(14px, 7vw, 22px)
+    clamp(18px, 11vw, 34px)
+    clamp(14px, 7vw, 22px);
+  box-shadow:
+    0 10px 0 var(--shadow-deep),
+    inset 0 3px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.14s ease;
+}
+
+.tune-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 6px 0 var(--shadow-deep),
+    inset 0 2px 0 rgba(255, 255, 255, 0.05);
+}
+
+.knob-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.knob-label {
+  font-size: 10px;
+  letter-spacing: 0.42em;
+  color: rgba(200, 180, 160, 0.45);
+  text-transform: uppercase;
+}
+
+.knob-tap-area {
+  width: clamp(112px, 34vw, 132px);
+  height: clamp(112px, 34vw, 132px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.1), transparent 42%),
+    radial-gradient(circle at 48% 50%, #1c1820, #0f0d13 68%);
+  box-shadow:
+    inset 0 14px 20px rgba(0, 0, 0, 0.7),
+    0 14px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.knob-tap-area:active {
+  cursor: grabbing;
+}
+
+.radio-knob {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 25%, rgba(255, 255, 255, 0.2), transparent 48%),
+    radial-gradient(circle at 50% 70%, rgba(255, 150, 50, 0.16), transparent 68%),
+    linear-gradient(#2c2631, #110f13);
+  position: relative;
+  transform-origin: center;
+  transition: transform 0.05s linear;
+}
+
+.radio-knob__marker {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 10%;
+  min-width: 5px;
+  height: 18%;
+  border-radius: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(#feb256, var(--accent-dim));
+  box-shadow:
+    0 0 8px rgba(255, 150, 50, 0.45),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.knob-nudge-up {
+  font-size: clamp(11px, 3.2vw, 12px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.btn-ghost {
+  appearance: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(230, 220, 215, 0.78);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-reset {
+  align-self: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.speaker-grille {
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 44px));
+  gap: clamp(10px, 3.5vw, 14px);
+  padding: 18px 10px 14px;
+  margin-top: 8px;
+  width: min(92%, 360px);
+  border-radius: 18px;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  border: 1px solid rgba(10, 8, 12, 0.75);
+  background: radial-gradient(circle at 50% -10%, rgba(255, 200, 100, 0.08), transparent 72%),
+    linear-gradient(#101016, #050408);
+}
+
+.speaker-grille__hole {
+  width: clamp(54px, 18vw, 72px);
+  height: clamp(54px, 18vw, 72px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, rgba(55, 50, 60, 0.75), transparent 68%),
+    repeating-radial-gradient(circle at 50% 50%, #09080c 0, #09080c 2px, #141118 4px),
+    radial-gradient(circle at 50% 50%, rgba(255, 200, 100, 0.05), transparent 92%);
+  box-shadow:
+    inset 0 8px 12px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.footnote {
+  margin-top: 22px;
+  padding: 12px clamp(14px, 4vw, 22px);
+  margin-inline: auto;
+  border-radius: 16px;
+  background: radial-gradient(circle at 30% -10%, rgba(255, 200, 100, 0.08), transparent 65%),
+    rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footnote__layout {
+  width: min(96vw, 440px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (min-width: 520px) {
+  .footnote__layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+}
+
+.footnote-sticker-wrap {
+  flex-shrink: 0;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 1px rgba(255, 200, 120, 0.25));
+  transition: transform 0.35s cubic-bezier(0.25, 0.82, 0.17, 1);
+}
+
+.fake-radio-root.is-locked-on .footnote-sticker-wrap {
+  transform: rotate(-4deg) scale(1.03);
+}
+
+.sticker-svg {
+  display: block;
+  width: clamp(92px, 26vw, 112px);
+  height: auto;
+}
+
+.footnote__copy {
+  margin: 0;
+  font-size: clamp(11px, 3.1vw, 12px);
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+  text-align: center;
+  max-width: 26rem;
+  color: rgba(200, 190, 180, 0.48);
+}
+
+.footnote__copy kbd {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.92em;
+  font-family: ui-monospace, Consolas, monospace;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 900px) {
+  .footnote__layout {
+    width: min(520px, 88vw);
+  }
+}
+
+@media (min-width: 900px) {
+  .radio-shell {
+    width: min(520px, 88vw);
+  }
+
+  .fake-radio-root {
+    padding: 32px 18px;
+  }
+
+  .controls-row {
+    gap: 26px;
+  }
+}
